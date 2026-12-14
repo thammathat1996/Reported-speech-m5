@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Reported Speech Assessment • ม.5</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, IBM Plex Sans Thai & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"IBM Plex Sans Thai"', 'Inter', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        paper: '#FAF9F6',
+                        ink: '#18181B',
+                        brand: {
+                            50: '#EFF6FF',
+                            100: '#DBEAFE',
+                            600: '#1D4ED8',
+                            700: '#1E40AF',
+                            900: '#1E3A8A',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F4F4F5;
+            color: #18181B;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: contain;
+        }
+
+        /* Fine paper grain & subtle security pattern */
+        .security-sheet {
+            background-color: #FFFFFF;
+            background-image: radial-gradient(#E4E4E7 0.75px, transparent 0.75px);
+            background-size: 16px 16px;
+        }
+
+        /* Clean tactile option card */
+        .option-card {
+            transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+            touch-action: manipulation;
+        }
+        .option-card:active {
+            transform: scale(0.985);
+        }
+
+        /* Safe area padding for modern mobile bottom bars */
+        .pb-safe {
+            padding-bottom: max(1rem, env(safe-area-inset-bottom));
+        }
+
+        /* Custom thin scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4D4D8;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-[100dvh] flex flex-col justify-between antialiased">
+
+    <!-- Minimal Top Utility Bar -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-zinc-200 sticky top-0 z-30">
+        <div class="max-w-2xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <!-- Official School Emblem (Embedded Vector for 100% Reliability) -->
+                <div class="school-logo-slot w-9 h-10 shrink-0 flex items-center justify-center"></div>
+                <div class="min-w-0">
+                    <h1 class="text-xs sm:text-sm font-bold text-zinc-900 leading-tight truncate">โรงเรียนห้องสอนศึกษา ในพระอุปถัมภ์ฯ</h1>
+                    <p class="text-[11px] text-zinc-500 mt-0.5 truncate">ภาษาอังกฤษพื้นฐาน 4 (อ32102) • ม.5</p>
+                </div>
+            </div>
+            
+            <!-- Live Telemetry Pills (Visible during quiz) -->
+            <div id="header-status" class="hidden items-center gap-1.5 shrink-0">
+                <div id="header-switch-pill" class="flex items-center gap-1.5 px-2 py-1 rounded-md bg-zinc-100 border border-zinc-200 text-[11px] font-medium text-zinc-600">
+                    <span class="w-1.5 h-1.5 rounded-full bg-zinc-500" id="switch-dot"></span>
+                    <span>สลับจอ: <strong id="switch-count-badge" class="font-mono">0</strong></span>
+                </div>
+                <div class="flex items-center gap-1.5 px-2 py-1 rounded-md bg-zinc-900 text-white text-xs font-mono font-medium">
+                    <i class="fa-regular fa-clock text-[10px] text-zinc-400"></i>
+                    <span id="timer-display">00:00</span>
+                </div>
+            </div>
+        </div>
+        <!-- Ultra-thin Progress Line -->
+        <div id="top-progress-track" class="hidden w-full h-[2px] bg-zinc-100">
+            <div id="progress-bar" class="h-full bg-zinc-900 transition-all duration-300 ease-out" style="width: 2%"></div>
+        </div>
+    </header>
+
+    <!-- Main Viewport Container -->
+    <main class="flex-grow flex flex-col justify-center w-full max-w-2xl mx-auto px-4 py-5 sm:py-8">
+
+        <!-- ================= 1. START SCREEN (Editorial & Focused) ================= -->
+        <section id="start-screen" class="bg-white rounded-2xl border border-zinc-200 p-5 sm:p-8">
+            <div class="border-b border-zinc-200 pb-5 mb-5">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-4 mb-3">
+                    <!-- Official School Emblem -->
+                    <div class="flex flex-col items-center shrink-0 mx-auto sm:mx-0">
+                        <div class="school-logo-slot w-20 h-28 sm:w-24 sm:h-32 flex items-center justify-center"></div>
+                    </div>
+                    <div class="text-center sm:text-left">
+                        <p class="text-xs font-semibold text-zinc-500 tracking-wide">
+                            โรงเรียนห้องสอนศึกษา ในพระอุปถัมภ์ฯ
+                        </p>
+                        <h2 class="text-xl sm:text-2xl font-bold text-zinc-900 tracking-tight mt-0.5">แบบทดสอบ Reported Speech</h2>
+                        <p class="text-xs sm:text-sm font-medium text-zinc-700 mt-1">
+                            รายวิชา ภาษาอังกฤษพื้นฐาน 4 (อ32102) • ระดับชั้นมัธยมศึกษาปีที่ 5
+                        </p>
+                        <p class="text-xs text-zinc-500 mt-0.5">
+                            ครูผู้สอน: <span class="font-semibold text-zinc-800">นายธรรมธัช ธรรมราช</span>
+                        </p>
+                    </div>
+                </div>
+                <p class="text-zinc-500 text-xs sm:text-sm mt-3 leading-relaxed">
+                    แบบทดสอบประโยคบอกเล่า (Statements) ครบทุก Tense, Modal Verbs, การเปลี่ยนคำสรรพนาม (Pronouns) และคำบอกเวลา/สถานที่/คำชี้เฉพาะ (ใกล้–ไกล) จำนวน 50 ข้อ
+                </p>
+            </div>
+
+            <!-- Minimalist Rule List -->
+            <div class="border-b border-zinc-200 pb-5 mb-5 space-y-2">
+                <div class="flex items-start gap-2.5 text-xs text-zinc-600">
+                    <span class="font-mono text-zinc-400 font-bold">01</span>
+                    <span><strong class="text-zinc-900">เกณฑ์การผ่าน 70%:</strong> ต้องได้คะแนนอย่างน้อย <strong class="text-zinc-900">35 จาก 50 คะแนน</strong></span>
+                </div>
+                <div class="flex items-start gap-2.5 text-xs text-zinc-600">
+                    <span class="font-mono text-zinc-400 font-bold">02</span>
+                    <span><strong class="text-zinc-900">สุ่มลำดับข้อและตัวเลือก:</strong> ข้อสอบ 50 ข้อและตัวเลือก A–D สลับใหม่ทุกครั้งที่เริ่ม</span>
+                </div>
+                <div class="flex items-start gap-2.5 text-xs text-zinc-600">
+                    <span class="font-mono text-zinc-400 font-bold">03</span>
+                    <span><strong class="text-zinc-900">บันทึกการสลับหน้าจอ:</strong> ระบบนับจำนวนครั้งที่ออกจากหน้าสอบอัตโนมัติ</span>
+                </div>
+                <div class="flex items-start gap-2.5 text-xs text-zinc-600">
+                    <span class="font-mono text-zinc-400 font-bold">04</span>
+                    <span><strong class="text-zinc-900">ใบรับรองส่งงาน:</strong> แคปหน้าจอสรุปผลพร้อมรหัสยืนยันส่งคุณครูได้ทันที</span>
+                </div>
+            </div>
+
+            <!-- Collapsible Knowledge Base (คลังความรู้ฉบับสมบูรณ์) -->
+            <div class="mb-6">
+                <button type="button" onclick="toggleKnowledgeBase()"
+                    class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 text-left transition">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-book-bookmark text-zinc-700 text-sm"></i>
+                        <div>
+                            <div class="text-xs sm:text-sm font-bold text-zinc-900">คลังความรู้: สรุปหลัก Reported Speech (Statements)</div>
+                            <div class="text-[11px] text-zinc-500">แตะเพื่ออ่านตารางการเปลี่ยน Tense, Modal, Pronouns และคำบอกเวลา</div>
+                        </div>
+                    </div>
+                    <i id="kb-chevron" class="fa-solid fa-chevron-down text-xs text-zinc-500 transition-transform duration-200"></i>
+                </button>
+
+                <div id="knowledge-base-panel" class="hidden mt-3 border border-zinc-200 rounded-xl bg-zinc-50/50 p-4 space-y-4 text-xs">
+                    <!-- 1. โครงสร้างประโยคบอกเล่า -->
+                    <div class="bg-white p-3.5 rounded-lg border border-zinc-200/80">
+                        <h3 class="font-bold text-zinc-900 mb-1.5 flex items-center gap-1.5">
+                            <span class="font-mono text-[10px] bg-zinc-900 text-white px-1.5 py-0.5 rounded">1</span>
+                            โครงสร้างประโยคบอกเล่า (Reported Statements)
+                        </h3>
+                        <ul class="space-y-1 text-zinc-700 leading-relaxed">
+                            <li>• <strong class="text-zinc-900">S + said + (that) + S + V (ผันถอยหลัง)</strong> <span class="text-zinc-500">(ไม่มีกรรมต่อท้าย said)</span></li>
+                            <li>• <strong class="text-zinc-900">S + told + กรรม + (that) + S + V (ผันถอยหลัง)</strong> <span class="text-zinc-500">(ต้องมีกรรมหลัง told เช่น told me)</span></li>
+                            <li class="text-zinc-600 bg-zinc-50 p-2 rounded border border-zinc-100 mt-1">
+                                <strong>ข้อยกเว้น (ไม่ต้องเปลี่ยน Tense):</strong> 1) กริยานำเป็น Present/Future เช่น <code>says, has said, will say</code> 2) ความจริงทางวิทยาศาสตร์หรือข้อเท็จจริงถาวร (General Truth) เช่น <em>"The Earth revolves around the Sun."</em>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- 2. ตารางเปลี่ยน Tense -->
+                    <div class="bg-white p-3.5 rounded-lg border border-zinc-200/80 overflow-x-auto">
+                        <h3 class="font-bold text-zinc-900 mb-2 flex items-center gap-1.5">
+                            <span class="font-mono text-[10px] bg-zinc-900 text-white px-1.5 py-0.5 rounded">2</span>
+                            ตารางการเปลี่ยน Tense (ถอยหลัง 1 ขั้น)
+                        </h3>
+                        <table class="w-full text-left border-collapse text-[11px] sm:text-xs">
+                            <thead>
+                                <tr class="border-b border-zinc-200 text-zinc-500">
+                                    <th class="py-1.5 pr-2 font-semibold">Direct Speech</th>
+                                    <th class="py-1.5 pl-2 font-semibold">Reported Speech</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-zinc-100 text-zinc-800">
+                                <tr><td class="py-1.5 pr-2">Present Simple (V.1)</td><td class="py-1.5 pl-2 font-medium">Past Simple (V.2)</td></tr>
+                                <tr><td class="py-1.5 pr-2">Present Continuous (is/am/are + V.ing)</td><td class="py-1.5 pl-2 font-medium">Past Continuous (was/were + V.ing)</td></tr>
+                                <tr><td class="py-1.5 pr-2">Present Perfect (has/have + V.3)</td><td class="py-1.5 pl-2 font-medium">Past Perfect (had + V.3)</td></tr>
+                                <tr><td class="py-1.5 pr-2">Pres. Perfect Cont. (has/have been + V.ing)</td><td class="py-1.5 pl-2 font-medium">Past Perfect Cont. (had been + V.ing)</td></tr>
+                                <tr><td class="py-1.5 pr-2">Past Simple (V.2)</td><td class="py-1.5 pl-2 font-medium">Past Perfect (had + V.3)</td></tr>
+                                <tr><td class="py-1.5 pr-2">Past Continuous (was/were + V.ing)</td><td class="py-1.5 pl-2 font-medium">Past Perfect Cont. (had been + V.ing)</td></tr>
+                                <tr><td class="py-1.5 pr-2">Past Perfect (had + V.3)</td><td class="py-1.5 pl-2 font-medium text-zinc-500">Past Perfect (คงรูปเดิม)</td></tr>
+                                <tr><td class="py-1.5 pr-2">Future Simple (will + V.inf)</td><td class="py-1.5 pl-2 font-medium">would + V.inf</td></tr>
+                                <tr><td class="py-1.5 pr-2">is/am/are going to + V.inf</td><td class="py-1.5 pl-2 font-medium">was/were going to + V.inf</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- 3. Modal Verbs -->
+                    <div class="bg-white p-3.5 rounded-lg border border-zinc-200/80">
+                        <h3 class="font-bold text-zinc-900 mb-2 flex items-center gap-1.5">
+                            <span class="font-mono text-[10px] bg-zinc-900 text-white px-1.5 py-0.5 rounded">3</span>
+                            การเปลี่ยน Modal Verbs
+                        </h3>
+                        <div class="grid grid-cols-2 gap-1.5 text-[11px] sm:text-xs text-zinc-800">
+                            <div class="bg-zinc-50 px-2.5 py-1.5 rounded border border-zinc-100"><code>can</code> → <strong>could</strong></div>
+                            <div class="bg-zinc-50 px-2.5 py-1.5 rounded border border-zinc-100"><code>may</code> → <strong>might</strong></div>
+                            <div class="bg-zinc-50 px-2.5 py-1.5 rounded border border-zinc-100"><code>must</code> → <strong>had to</strong></div>
+                            <div class="bg-zinc-50 px-2.5 py-1.5 rounded border border-zinc-100"><code>will / shall</code> → <strong>would</strong></div>
+                            <div class="col-span-2 bg-zinc-50 px-2.5 py-1.5 rounded border border-zinc-100 text-zinc-600">
+                                <code>could / would / should / might</code> → <strong>คงรูปเดิม</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. การเปลี่ยนคำสรรพนาม (Pronouns) -->
+                    <div class="bg-white p-3.5 rounded-lg border border-zinc-200/80 overflow-x-auto">
+                        <h3 class="font-bold text-zinc-900 mb-1.5 flex items-center gap-1.5">
+                            <span class="font-mono text-[10px] bg-zinc-900 text-white px-1.5 py-0.5 rounded">4</span>
+                            การเปลี่ยนคำสรรพนาม (Pronouns)
+                        </h3>
+                        <p class="text-[11px] text-zinc-500 mb-2">บุรุษที่ 1 (I, we) เปลี่ยนตาม<strong>ผู้พูด</strong> • บุรุษที่ 2 (you) เปลี่ยนตาม<strong>ผู้ฟัง</strong> • บุรุษที่ 3 (he, she, it, they) <strong>คงเดิม</strong></p>
+                        <table class="w-full text-left border-collapse text-[11px]">
+                            <thead>
+                                <tr class="border-b border-zinc-200 text-zinc-500">
+                                    <th class="py-1 pr-1.5">ตำแหน่ง</th>
+                                    <th class="py-1 px-1.5">Direct</th>
+                                    <th class="py-1 pl-1.5">Reported</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-zinc-100 text-zinc-800">
+                                <tr>
+                                    <td class="py-1.5 pr-1.5 font-medium">ประธาน (Subject)</td>
+                                    <td class="py-1.5 px-1.5">I / we / you</td>
+                                    <td class="py-1.5 pl-1.5">he, she / they / I, he, she, we, they</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-1.5 pr-1.5 font-medium">กรรม (Object)</td>
+                                    <td class="py-1.5 px-1.5">me / us / you</td>
+                                    <td class="py-1.5 pl-1.5">him, her / them / me, him, her, us, them</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-1.5 pr-1.5 font-medium">คุณศัพท์เจ้าของ</td>
+                                    <td class="py-1.5 px-1.5">my / our / your</td>
+                                    <td class="py-1.5 pl-1.5">his, her / their / my, his, her, our, their</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-1.5 pr-1.5 font-medium">สรรพนามเจ้าของ</td>
+                                    <td class="py-1.5 px-1.5">mine / ours / yours</td>
+                                    <td class="py-1.5 pl-1.5">his, hers / theirs / mine, his, hers, ours, theirs</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-1.5 pr-1.5 font-medium">สรรพนามสะท้อน</td>
+                                    <td class="py-1.5 px-1.5">myself / ourselves</td>
+                                    <td class="py-1.5 pl-1.5">himself, herself / themselves</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- 5. คำบอกเวลา สถานที่ และคำชี้เฉพาะ -->
+                    <div class="bg-white p-3.5 rounded-lg border border-zinc-200/80 overflow-x-auto">
+                        <h3 class="font-bold text-zinc-900 mb-2 flex items-center gap-1.5">
+                            <span class="font-mono text-[10px] bg-zinc-900 text-white px-1.5 py-0.5 rounded">5</span>
+                            การเปลี่ยนคำบอกเวลา สถานที่ และคำชี้เฉพาะ (ใกล้ → ไกล)
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] text-zinc-800">
+                            <div class="bg-zinc-50 px-2.5 py-1.5 rounded border border-zinc-100"><code>now</code> → <strong>then</strong></div>
+                            <div class="bg-zinc-50 px-2.5 py-1.5 rounded border border-zinc-100"><code>today</code> → <strong>that day</strong></div>
+                            <div class="bg-zinc-50 px-2.5 py-1.5 rounded border border-zinc-100"><code>tonight</code> → <strong>that night</strong></div>
+                            <div class="bg-zinc-50 px-2.5 py-1.5 rounded border border-zinc-100"><code>here / come</code> → <strong>there / go</strong></div>
+                            <div class="bg-zinc-50 px-2.5 py-1.5 rounded border border-zinc-100"><code>this / these</code> → <strong>that / those</strong></div>
+                            <div class="bg-zinc-50 px-2.5 py-1.5 rounded border border-zinc-100"><code>... ago</code> → <strong>... before</strong></div>
+                            <div class="bg-zinc-50 px-2.5 py-1.5 rounded border border-zinc-100"><code>yesterday</code> → <strong>the day before / the previous day</strong></div>
+                            <div class="bg-zinc-50 px-2.5 py-1.5 rounded border border-zinc-100"><code>last night/week</code> → <strong>the night/previous week before</strong></div>
+                            <div class="bg-zinc-50 px-2.5 py-1.5 rounded border border-zinc-100"><code>tomorrow</code> → <strong>the next day / the following day</strong></div>
+                            <div class="bg-zinc-50 px-2.5 py-1.5 rounded border border-zinc-100"><code>next month/year</code> → <strong>the following month/year</strong></div>
+                            <div class="bg-zinc-50 px-2.5 py-1.5 rounded border border-zinc-100"><code>the day before yesterday</code> → <strong>two days before</strong></div>
+                            <div class="bg-zinc-50 px-2.5 py-1.5 rounded border border-zinc-100"><code>the day after tomorrow</code> → <strong>in two days' time</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile-Optimized Form (16px font prevents iOS zoom) -->
+            <form id="student-form" class="space-y-4">
+                <div>
+                    <label for="student-name" class="block text-xs font-semibold text-zinc-700 mb-1.5">ชื่อ - นามสกุล <span class="text-red-500">*</span></label>
+                    <input type="text" id="student-name" required autocomplete="name" placeholder="ระบุชื่อและนามสกุลจริง"
+                        class="w-full h-12 px-3.5 rounded-xl border border-zinc-300 bg-white text-base text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15 transition">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="student-class" class="block text-xs font-semibold text-zinc-700 mb-1.5">ห้องเรียน <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <select id="student-class" required
+                                class="w-full h-12 pl-3.5 pr-8 rounded-xl border border-zinc-300 bg-white text-base text-zinc-900 appearance-none focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15 transition">
+                                <option value="" disabled selected>เลือกห้อง</option>
+                                <option value="ม.5/1">ม.5/1</option>
+                                <option value="ม.5/2">ม.5/2</option>
+                                <option value="ม.5/3">ม.5/3</option>
+                                <option value="ม.5/4">ม.5/4</option>
+                                <option value="ม.5/5">ม.5/5</option>
+                                <option value="ม.5/6">ม.5/6</option>
+                                <option value="ม.5/7">ม.5/7</option>
+                                <option value="ม.5/8">ม.5/8</option>
+                                <option value="ม.5/9">ม.5/9</option>
+                                <option value="ม.5/10">ม.5/10</option>
+                                <option value="อื่นๆ">อื่นๆ</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down text-xs text-zinc-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="student-number" class="block text-xs font-semibold text-zinc-700 mb-1.5">เลขที่ <span class="text-red-500">*</span></label>
+                        <input type="number" id="student-number" inputmode="numeric" pattern="[0-9]*" required min="1" max="60" placeholder="เช่น 12"
+                            class="w-full h-12 px-3.5 rounded-xl border border-zinc-300 bg-white text-base text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15 transition">
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit"
+                        class="w-full h-12 bg-zinc-900 hover:bg-zinc-800 active:bg-zinc-950 text-white font-semibold rounded-xl transition flex items-center justify-center gap-2 text-sm sm:text-base shadow-sm">
+                        <span>เริ่มทำแบบทดสอบ</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- ================= 2. QUIZ SCREEN (Thumb-Zone Friendly) ================= -->
+        <section id="quiz-screen" class="hidden flex-col flex-grow justify-between">
+            <div>
+                <!-- Meta Row -->
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="font-mono text-xs font-bold bg-zinc-900 text-white px-2.5 py-1 rounded-md">
+                            <span id="current-q-num">01</span>/50
+                        </span>
+                        <span id="question-category" class="text-[11px] font-medium text-zinc-600 bg-white border border-zinc-200 px-2.5 py-1 rounded-md truncate max-w-[200px] sm:max-w-none">
+                            Present Simple
+                        </span>
+                    </div>
+                    <span id="display-student-mini" class="text-[11px] text-zinc-500 truncate max-w-[130px] sm:max-w-[220px]"></span>
+                </div>
+
+                <!-- Question Card -->
+                <div class="bg-white rounded-2xl border border-zinc-200 p-4 sm:p-6 shadow-sm mb-4">
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Change into Reported Speech</p>
+                    <h3 id="question-text" class="text-base sm:text-lg font-semibold text-zinc-900 leading-relaxed">
+                        <!-- Question injected here -->
+                    </h3>
+                </div>
+
+                <!-- Options List (Large Touch Targets) -->
+                <div id="options-container" class="space-y-2.5 mb-20 sm:mb-6">
+                    <!-- Options injected via JS -->
+                </div>
+            </div>
+
+            <!-- Fixed Bottom Thumb Navigation Bar on Mobile -->
+            <div class="fixed sm:static bottom-0 left-0 right-0 bg-white/95 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-none border-t sm:border-t-0 border-zinc-200 px-4 pt-3 pb-safe sm:p-0 z-20">
+                <div class="max-w-2xl mx-auto flex items-center justify-between gap-2.5">
+                    <button type="button" id="prev-btn" onclick="prevQuestion()"
+                        class="h-11 px-4 rounded-xl bg-white border border-zinc-300 text-zinc-700 active:bg-zinc-100 font-medium text-xs sm:text-sm transition disabled:opacity-35 disabled:pointer-events-none flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-chevron-left text-[11px]"></i>
+                        <span>ก่อนหน้า</span>
+                    </button>
+
+                    <button type="button" onclick="toggleOverviewModal()"
+                        class="h-11 px-3.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 active:bg-zinc-200 text-zinc-800 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-table-cells text-zinc-500"></i>
+                        <span>ข้อสอบ (<span id="answered-count" class="font-mono">0</span>/50)</span>
+                    </button>
+
+                    <button type="button" id="next-btn" onclick="nextQuestion()"
+                        class="h-11 px-5 rounded-xl bg-zinc-900 hover:bg-zinc-800 active:bg-zinc-950 text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+                        <span id="next-btn-text">ถัดไป</span>
+                        <i class="fa-solid fa-chevron-right text-[11px]"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 3. RESULT SLIP (Single-Screen Mobile Capture) ================= -->
+        <section id="result-screen" class="hidden space-y-4">
+            
+            <!-- Instruction Banner -->
+            <div class="bg-zinc-100 border border-zinc-200 text-zinc-800 rounded-xl px-4 py-3 flex items-center gap-3">
+                <i class="fa-solid fa-camera text-zinc-700 text-base shrink-0"></i>
+                <p class="text-xs leading-snug">
+                    <strong class="text-zinc-900">แคปหน้าจอบัตรคะแนนด้านล่างนี้ส่งคุณครู</strong> ให้เห็นครบทั้งกรอบรวมถึงรหัสยืนยันด้านล่างสุด
+                </p>
+            </div>
+
+            <!-- Compact Digital Receipt / Certificate Card (Designed to fit 100% on a phone screen without scrolling) -->
+            <div id="capture-card" class="security-sheet rounded-2xl border-2 border-zinc-900 overflow-hidden relative">
+                
+                <!-- Diagonal Repeat Watermark -->
+                <div class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.045] overflow-hidden select-none z-0">
+                    <div id="watermark-text" class="transform -rotate-12 text-2xl sm:text-4xl font-black text-zinc-900 whitespace-nowrap leading-relaxed text-center">
+                    </div>
+                </div>
+
+                <!-- Top Header Band (Clean Academic White & Ink) -->
+                <div class="bg-white border-b-2 border-zinc-900 px-4 py-3.5 sm:px-6 sm:py-4 flex items-center justify-between gap-2 relative z-10">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="school-logo-slot w-10 h-12 shrink-0 flex items-center justify-center"></div>
+                        <div class="min-w-0">
+                            <div class="text-[10px] font-semibold text-zinc-500 truncate">โรงเรียนห้องสอนศึกษา ในพระอุปถัมภ์ฯ</div>
+                            <h2 class="text-xs sm:text-sm font-bold text-zinc-900 tracking-tight truncate">Reported Speech • ภาษาอังกฤษพื้นฐาน 4 (อ32102)</h2>
+                            <div class="text-[10px] text-zinc-500 truncate">ครูผู้สอน: นายธรรมธัช ธรรมราช</div>
+                        </div>
+                    </div>
+                    <span id="attempt-badge" class="font-mono text-[11px] font-bold bg-zinc-900 text-white px-2.5 py-1 rounded-md shrink-0">
+                        ครั้งที่ 1
+                    </span>
+                </div>
+
+                <!-- Main Slip Body -->
+                <div class="p-4 sm:p-6 relative z-10 space-y-4">
+                    
+                    <!-- Identity + Big Score Row -->
+                    <div class="flex items-center justify-between gap-3 pb-4 border-b border-dashed border-zinc-300">
+                        <div class="min-w-0">
+                            <div class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">ผู้เข้าทดสอบ</div>
+                            <div id="res-name" class="text-base sm:text-xl font-bold text-zinc-900 truncate mt-0.5">-</div>
+                            <div class="flex items-center gap-1.5 mt-1.5">
+                                <span id="res-class" class="text-xs font-semibold bg-zinc-100 text-zinc-800 border border-zinc-200 px-2 py-0.5 rounded">ห้อง -</span>
+                                <span id="res-number" class="text-xs font-semibold bg-zinc-100 text-zinc-800 border border-zinc-200 px-2 py-0.5 rounded">เลขที่ -</span>
+                            </div>
+                        </div>
+
+                        <!-- Score Callout -->
+                        <div class="text-right shrink-0 bg-zinc-50 border border-zinc-200 rounded-xl px-3.5 py-2.5">
+                            <div class="text-[10px] font-semibold text-zinc-500">คะแนนสุทธิ</div>
+                            <div class="flex items-baseline justify-end gap-0.5 leading-none mt-1">
+                                <span id="res-score" class="font-mono text-3xl sm:text-4xl font-bold text-zinc-900">0</span>
+                                <span class="font-mono text-sm font-bold text-zinc-400">/50</span>
+                            </div>
+                            <div id="res-grade-badge" class="mt-1.5 text-[10px] font-bold text-zinc-700 bg-zinc-200/70 px-2 py-0.5 rounded inline-block">
+                                ผ่านเกณฑ์
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3-Column Telemetry Grid -->
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="bg-zinc-50/90 border border-zinc-200/80 rounded-xl p-2.5">
+                            <div class="text-[10px] text-zinc-500">เวลาที่ใช้</div>
+                            <div id="res-duration" class="font-mono text-xs sm:text-sm font-bold text-zinc-900 mt-0.5">00:00</div>
+                        </div>
+
+                        <div id="res-switch-box" class="bg-zinc-50/90 border border-zinc-200/80 rounded-xl p-2.5">
+                            <div class="text-[10px] text-zinc-500">สลับหน้าจอ</div>
+                            <div id="res-switch-text" class="text-xs sm:text-sm font-bold text-zinc-900 mt-0.5">0 ครั้ง</div>
+                        </div>
+
+                        <div class="bg-zinc-50/90 border border-zinc-200/80 rounded-xl p-2.5">
+                            <div class="text-[10px] text-zinc-500">ความแม่นยำ</div>
+                            <div id="res-percentage" class="font-mono text-xs sm:text-sm font-bold text-zinc-900 mt-0.5">0%</div>
+                        </div>
+                    </div>
+
+                    <!-- Timestamp Line -->
+                    <div class="flex items-center justify-between text-[11px] text-zinc-600 bg-zinc-100/80 px-3 py-2 rounded-lg">
+                        <span class="text-zinc-500">เวลาส่งคำตอบ:</span>
+                        <span id="res-timestamp" class="font-mono font-semibold text-zinc-900">-</span>
+                    </div>
+
+                    <!-- 30-Item Barcode Strip -->
+                    <div>
+                        <div class="flex justify-between text-[10px] text-zinc-400 mb-1">
+                            <span>แผนภาพคำตอบรายข้อ (1–50)</span>
+                            <span>เขียว = ถูก / แดง = ผิด</span>
+                        </div>
+                        <div id="answer-strip" class="grid gap-[2px] h-2.5 rounded overflow-hidden bg-zinc-200">
+                            <!-- 50 bars -->
+                        </div>
+                    </div>
+
+                    <!-- Cryptographic Hash Footer -->
+                    <div class="pt-2 border-t border-zinc-200 flex items-center justify-between text-[11px] font-mono">
+                        <span class="text-zinc-400">VERIFY ID</span>
+                        <span id="res-hash" class="font-bold text-zinc-900 tracking-wider bg-zinc-100 px-2 py-0.5 rounded">----</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post-Capture Actions -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                <button type="button" onclick="toggleReviewSection()"
+                    class="h-11 bg-white hover:bg-zinc-50 active:bg-zinc-100 text-zinc-800 border border-zinc-300 font-semibold px-4 rounded-xl transition flex items-center justify-center gap-2 text-xs sm:text-sm">
+                    <i class="fa-solid fa-book-open text-brand-600"></i>
+                    <span id="review-toggle-text">ดูเฉลยและคำอธิบาย (50 ข้อ)</span>
+                </button>
+                <button type="button" onclick="confirmRetry()"
+                    class="h-11 bg-zinc-900 hover:bg-zinc-800 active:bg-zinc-950 text-white font-semibold px-4 rounded-xl transition flex items-center justify-center gap-2 text-xs sm:text-sm">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span>ทำแบบทดสอบใหม่</span>
+                </button>
+            </div>
+
+            <!-- Detailed Answer Review Section -->
+            <div id="review-section" class="hidden bg-white rounded-2xl border border-zinc-200 p-4 sm:p-6 space-y-4">
+                <div class="border-b border-zinc-100 pb-3 flex items-center justify-between">
+                    <h3 class="font-bold text-base text-zinc-900">เฉลยละเอียดรายข้อ</h3>
+                    <span class="text-[11px] text-zinc-500">เรียงตามลำดับที่สุ่ม</span>
+                </div>
+                <div id="review-list" class="space-y-3">
+                    <!-- Review cards injected here -->
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ================= BOTTOM SHEET / MODALS ================= -->
+
+    <!-- Tab Switch Warning Modal -->
+    <div id="warning-modal" class="hidden fixed inset-0 bg-zinc-950/70 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-zinc-200 text-center">
+            <div class="w-12 h-12 bg-red-50 text-red-600 rounded-full flex items-center justify-center mx-auto mb-3 text-xl">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 class="text-base font-bold text-zinc-900">ตรวจพบการออกจากหน้าจอสอบ</h3>
+            <p class="text-xs text-zinc-600 mt-1.5 leading-relaxed">
+                ระบบบันทึกจำนวนครั้งที่คุณสลับแท็บหรือออกจากหน้าต่างนี้ไว้แล้ว และจะแสดงบนใบคะแนนส่งครู
+            </p>
+            <div class="my-4 py-2 px-3 rounded-lg bg-red-50 text-red-700 font-mono text-xs font-bold">
+                บันทึกการสลับหน้าจอ: <span id="modal-switch-count">1</span> ครั้ง
+            </div>
+            <button type="button" onclick="closeWarningModal()"
+                class="w-full h-11 bg-zinc-900 text-white text-sm font-semibold rounded-xl active:bg-zinc-800 transition">
+                รับทราบและทำต่อ
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Bottom-Sheet Question Navigator -->
+    <div id="overview-modal" class="hidden fixed inset-0 bg-zinc-950/60 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center">
+        <div class="bg-white rounded-t-2xl sm:rounded-2xl max-w-md w-full p-5 pb-safe sm:pb-5 shadow-xl border-t sm:border border-zinc-200">
+            <div class="w-10 h-1 bg-zinc-300 rounded-full mx-auto mb-4 sm:hidden"></div>
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="font-bold text-base text-zinc-900">เลือกข้อสอบ (1–50)</h3>
+                <button onclick="toggleOverviewModal()" class="w-8 h-8 rounded-lg bg-zinc-100 text-zinc-500 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+            <div class="flex items-center gap-4 text-[11px] text-zinc-500 mb-3">
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-zinc-900 inline-block"></span> ตอบแล้ว</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-zinc-100 border border-zinc-300 inline-block"></span> ยังไม่ตอบ</span>
+            </div>
+            <div id="overview-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5 mb-5 max-h-[45vh] overflow-y-auto p-0.5">
+                <!-- 1-50 buttons -->
+            </div>
+            <button onclick="attemptSubmitQuiz()" class="w-full h-11 bg-zinc-900 hover:bg-zinc-800 active:bg-zinc-950 text-white text-sm font-semibold rounded-xl transition">
+                ส่งคำตอบทั้งหมด
+            </button>
+        </div>
+    </div>
+
+    <!-- Clean Confirmation Dialog -->
+    <div id="dialog-modal" class="hidden fixed inset-0 bg-zinc-950/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-zinc-200">
+            <h3 id="dialog-title" class="font-bold text-base text-zinc-900 mb-1.5">ยืนยันการทำรายการ</h3>
+            <p id="dialog-message" class="text-xs sm:text-sm text-zinc-600 mb-5 leading-relaxed">
+                ข้อความแจ้งเตือน
+            </p>
+            <div class="grid grid-cols-2 gap-2.5">
+                <button id="dialog-cancel-btn" onclick="closeDialog()"
+                    class="h-10 rounded-xl border border-zinc-300 text-zinc-700 hover:bg-zinc-50 text-xs sm:text-sm font-semibold transition">
+                    ยกเลิก
+                </button>
+                <button id="dialog-confirm-btn"
+                    class="h-10 rounded-xl bg-zinc-900 text-white text-xs sm:text-sm font-semibold transition">
+                    ยืนยัน
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================================
+        // 0. ตราประจำโรงเรียนห้องสอนศึกษา ในพระอุปถัมภ์ฯ (ดึงไฟล์ภาพต้นฉบับตรงๆ)
+        // ============================================================================
+        const officialSchoolLogoUrl = "https://upload.wikimedia.org/wikipedia/commons/6/63/Hs_logo_mid.png";
+        const fallbackSchoolLogoUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/Hs_logo_mid.png";
+
+        function renderAllSchoolLogos() {
+            document.querySelectorAll('.school-logo-slot').forEach(slot => {
+                slot.innerHTML = `<img src="${officialSchoolLogoUrl}" referrerpolicy="no-referrer" onerror="if(this.src !== '${fallbackSchoolLogoUrl}'){ this.src='${fallbackSchoolLogoUrl}'; } else { this.onerror=null; this.src='https://placehold.co/120x160/f4f4f5/18181b?text=HS'; }" alt="ตราประจำโรงเรียนห้องสอนศึกษา ในพระอุปถัมภ์ฯ" class="w-full h-full object-contain">`;
+            });
+        }
+
+        // แสดงโลโก้ทันทีเมื่อโหลดหน้าเว็บ
+        renderAllSchoolLogos();
+
+        // ============================================================================
+        // 1. คลังข้อสอบ Reported Statements ระดับชั้น ม.5 จำนวน 50 ข้อ
+        // ครอบคลุม: ทุก Tense, Modal Verbs, Pronouns (ครบทุกตำแหน่ง) และคำบอกเวลา/สถานที่
+        // ============================================================================
+        const questionBank = [
+            // --- กลุ่มที่ 1: Present Tenses & Basic Pronouns ---
+            {
+                id: 1,
+                category: "Present Simple + Subject Pronoun (I → he)",
+                question: 'Tom said, "I walk to school every morning."',
+                options: [
+                    "Tom said (that) he walked to school every morning.",
+                    "Tom said (that) he walks to school every morning.",
+                    "Tom said (that) he had walked to school every morning.",
+                    "Tom said (that) I walked to school every morning."
+                ],
+                answer: 0,
+                explanation: "ประโยคบอกเล่าเปลี่ยน Present Simple (walk) เป็น Past Simple (walked) และเปลี่ยนสรรพนามประธาน I → he ตามผู้พูด (Tom)"
+            },
+            {
+                id: 2,
+                category: "Present Simple (Negative) + Pronoun (I → she)",
+                question: 'Lisa said, "I don’t like spicy food."',
+                options: [
+                    "Lisa said she didn’t like spicy food.",
+                    "Lisa said she doesn’t like spicy food.",
+                    "Lisa said she hadn’t liked spicy food.",
+                    "Lisa said I didn’t like spicy food."
+                ],
+                answer: 0,
+                explanation: "Present Simple ปฏิเสธ (don't like) เปลี่ยนเป็น Past Simple ปฏิเสธ (didn't like) เปลี่ยน I → she และละ that ได้"
+            },
+            {
+                id: 3,
+                category: "Present Cont. + now → then",
+                question: 'Sarah said, "I am reading a novel right now."',
+                options: [
+                    "Sarah said (that) she was reading a novel right then.",
+                    "Sarah said (that) she is reading a novel right now.",
+                    "Sarah said (that) she had been reading a novel right then.",
+                    "Sarah said (that) she was reading a novel right now."
+                ],
+                answer: 0,
+                explanation: "Present Continuous (am reading) เปลี่ยนเป็น Past Continuous (was reading) และคำบอกเวลา now เปลี่ยนเป็น then"
+            },
+            {
+                id: 4,
+                category: "Present Cont. + we → they + today → that day",
+                question: '"We are having a meeting today," the manager told us.',
+                options: [
+                    "The manager told us (that) they were having a meeting that day.",
+                    "The manager told us (that) they are having a meeting today.",
+                    "The manager told us (that) we were having a meeting that day.",
+                    "The manager told us (that) they had a meeting that day."
+                ],
+                answer: 0,
+                explanation: "เปลี่ยน are having → were having, สรรพนามพหูพจน์ we → they และคำบอกเวลา today → that day"
+            },
+            {
+                id: 5,
+                category: "Present Perfect + my → his",
+                question: 'Mark said, "I have already finished my homework."',
+                options: [
+                    "Mark said he had already finished his homework.",
+                    "Mark said he has already finished his homework.",
+                    "Mark said he already finished his homework.",
+                    "Mark said I had already finished his homework."
+                ],
+                answer: 0,
+                explanation: "Present Perfect (have finished) ถอยหลัง 1 Tense เป็น Past Perfect (had finished) และเปลี่ยนคำแสดงความเป็นเจ้าของ my → his"
+            },
+            {
+                id: 6,
+                category: "Present Perfect (Negative) + told + Object",
+                question: '"She hasn’t visited Japan yet," Ken told me.',
+                options: [
+                    "Ken told me (that) she hadn’t visited Japan yet.",
+                    "Ken told me (that) she hasn’t visited Japan yet.",
+                    "Ken told me (that) she didn’t visit Japan yet.",
+                    "Ken said me (that) she hadn’t visited Japan yet."
+                ],
+                answer: 0,
+                explanation: "hasn't visited เปลี่ยนเป็น hadn't visited, ใช้ told + กรรม (told me) และบุรุษที่ 3 (she) คงรูปเดิม"
+            },
+            {
+                id: 7,
+                category: "Pres. Perfect Cont. → Past Perfect Cont.",
+                question: 'Nida said, "I have been waiting for the bus for two hours."',
+                options: [
+                    "Nida said (that) she had been waiting for the bus for two hours.",
+                    "Nida said (that) she has been waiting for the bus for two hours.",
+                    "Nida said (that) she was waiting for the bus for two hours.",
+                    "Nida said (that) she had waited for the bus for two hours."
+                ],
+                answer: 0,
+                explanation: "Present Perfect Continuous (have been waiting) เปลี่ยนเป็น Past Perfect Continuous (had been waiting)"
+            },
+
+            // --- กลุ่มที่ 2: Past Tenses & Time Expressions ---
+            {
+                id: 8,
+                category: "Past Simple + yesterday → the day before",
+                question: 'Ben said, "I bought a new smartphone yesterday."',
+                options: [
+                    "Ben said (that) he had bought a new smartphone the day before.",
+                    "Ben said (that) he bought a new smartphone yesterday.",
+                    "Ben said (that) he has bought a new smartphone the previous day.",
+                    "Ben said (that) he had bought a new smartphone yesterday."
+                ],
+                answer: 0,
+                explanation: "Past Simple (bought) เปลี่ยนเป็น Past Perfect (had bought) และเปลี่ยน yesterday → the day before (หรือ the previous day)"
+            },
+            {
+                id: 9,
+                category: "Past Simple + last night → the night before",
+                question: '"I didn’t sleep well last night," Anna told her mom.',
+                options: [
+                    "Anna told her mom she hadn’t slept well the night before.",
+                    "Anna told her mom she didn’t sleep well last night.",
+                    "Anna told her mom she hadn’t slept well last night.",
+                    "Anna told her mom she wasn’t sleeping well the night before."
+                ],
+                answer: 0,
+                explanation: "Past Simple ปฏิเสธ (didn't sleep) เปลี่ยนเป็น Past Perfect ปฏิเสธ (hadn't slept) และเปลี่ยน last night → the night before"
+            },
+            {
+                id: 10,
+                category: "Past Simple + my → his + last week",
+                question: 'David said, "My parents went to Chiang Mai last week."',
+                options: [
+                    "David said (that) his parents had gone to Chiang Mai the previous week.",
+                    "David said (that) his parents went to Chiang Mai last week.",
+                    "David said (that) my parents had gone to Chiang Mai the previous week.",
+                    "David said (that) his parents have gone to Chiang Mai the week before."
+                ],
+                answer: 0,
+                explanation: "went (V.2) เปลี่ยนเป็น had gone (Past Perfect), my → his และ last week → the previous week (หรือ the week before)"
+            },
+            {
+                id: 11,
+                category: "Past Cont. → Past Perfect Cont.",
+                question: 'Jane said, "I was watching a movie at 8 p.m."',
+                options: [
+                    "Jane said (that) she had been watching a movie at 8 p.m.",
+                    "Jane said (that) she was watching a movie at 8 p.m.",
+                    "Jane said (that) she is watching a movie at 8 p.m.",
+                    "Jane said (that) she had watched a movie at 8 p.m."
+                ],
+                answer: 0,
+                explanation: "Past Continuous (was watching) เปลี่ยนเป็น Past Perfect Continuous (had been watching)"
+            },
+            {
+                id: 12,
+                category: "Past Perfect (No Change)",
+                question: '"The train had already left before I arrived," he said.',
+                options: [
+                    "He said (that) the train had already left before he arrived.",
+                    "He said (that) the train has already left before he arrived.",
+                    "He said (that) the train already left before he had arrived.",
+                    "He said (that) the train would have left before he arrived."
+                ],
+                answer: 0,
+                explanation: "Past Perfect (had already left) เป็น Tense ที่เก่าที่สุดแล้ว จึงคงรูปเดิม ไม่ต้องผันถอยหลังอีก"
+            },
+
+            // --- กลุ่มที่ 3: Future Tenses & Modal Verbs ---
+            {
+                id: 13,
+                category: "Future Simple + you → me + tomorrow",
+                question: 'Pim said to me, "I will call you back tomorrow."',
+                options: [
+                    "Pim told me she would call me back the next day.",
+                    "Pim told me she will call me back tomorrow.",
+                    "Pim told me she would call you back the next day.",
+                    "Pim told me she would call me back tomorrow."
+                ],
+                answer: 0,
+                explanation: "said to me เปลี่ยนเป็น told me, will → would, สรรพนามกรรม you → me และ tomorrow → the next day"
+            },
+            {
+                id: 14,
+                category: "Future Simple + next month → the following month",
+                question: '"We will move to a new house next month," they said.',
+                options: [
+                    "They said (that) they would move to a new house the following month.",
+                    "They said (that) they will move to a new house next month.",
+                    "They said (that) they would move to a new house next month.",
+                    "They said (that) we would move to a new house the following month."
+                ],
+                answer: 0,
+                explanation: "will move เปลี่ยนเป็น would move, we → they และ next month → the following month"
+            },
+            {
+                id: 15,
+                category: "Future Cont. + this → that + tomorrow",
+                question: 'Mike said, "This time tomorrow, I will be flying to London."',
+                options: [
+                    "Mike said (that) that time the next day, he would be flying to London.",
+                    "Mike said (that) this time tomorrow, he will be flying to London.",
+                    "Mike said (that) that time the next day, he will be flying to London.",
+                    "Mike said (that) this time the next day, he would fly to London."
+                ],
+                answer: 0,
+                explanation: "เปลี่ยนครบทุกจุด: this → that, tomorrow → the next day, I → he และ will be flying → would be flying"
+            },
+            {
+                id: 16,
+                category: "be going to + next year → the following year",
+                question: '"I am going to buy a car next year," Somchai told me.',
+                options: [
+                    "Somchai told me he was going to buy a car the following year.",
+                    "Somchai told me he is going to buy a car next year.",
+                    "Somchai told me he was going to buy a car next year.",
+                    "Somchai told me he would going to buy a car the following year."
+                ],
+                answer: 0,
+                explanation: "am going to เปลี่ยนเป็น was going to และเปลี่ยน next year → the following year"
+            },
+            {
+                id: 17,
+                category: "Modal (can → could)",
+                question: 'Ella said, "I can play the piano very well."',
+                options: [
+                    "Ella said (that) she could play the piano very well.",
+                    "Ella said (that) she can play the piano very well.",
+                    "Ella said (that) she could played the piano very well.",
+                    "Ella said (that) I could play the piano very well."
+                ],
+                answer: 0,
+                explanation: "can เปลี่ยนเป็น could และตามด้วยกริยาช่องที่ 1 ไม่ผัน (play)"
+            },
+            {
+                id: 18,
+                category: "Modal (may → might) + tonight → that night",
+                question: '"It may snow heavily tonight," the weather reporter said.',
+                options: [
+                    "The weather reporter said (that) it might snow heavily that night.",
+                    "The weather reporter said (that) it may snow heavily tonight.",
+                    "The weather reporter said (that) it might snowed heavily that night.",
+                    "The weather reporter said (that) it might snow heavily tonight."
+                ],
+                answer: 0,
+                explanation: "may เปลี่ยนเป็น might และคำบอกเวลา tonight เปลี่ยนเป็น that night"
+            },
+            {
+                id: 19,
+                category: "Modal (must → had to) + today → that day",
+                question: 'The teacher said, "Students must submit the report today."',
+                options: [
+                    "The teacher said (that) students had to submit the report that day.",
+                    "The teacher said (that) students must submitted the report that day.",
+                    "The teacher said (that) students have to submit the report today.",
+                    "The teacher said (that) students had to submit the report today."
+                ],
+                answer: 0,
+                explanation: "must (ความจำเป็น) เปลี่ยนเป็น had to และเปลี่ยน today → that day"
+            },
+            {
+                id: 20,
+                category: "Modal (should - No Change) + you → I",
+                question: '"You should drink more water," the doctor told me.',
+                options: [
+                    "The doctor told me I should drink more water.",
+                    "The doctor told me I shall drink more water.",
+                    "The doctor told me I should drank more water.",
+                    "The doctor told me you should drink more water."
+                ],
+                answer: 0,
+                explanation: "Modal verbs รูปอดีต เช่น should, could, would, might ไม่ต้องเปลี่ยนรูป และเปลี่ยนสรรพนามประธาน you → I ตามผู้ฟัง (me)"
+            },
+
+            // --- กลุ่มที่ 4: คำบอกเวลา สถานที่ และคำชี้เฉพาะ (ใกล้ → ไกล) ---
+            {
+                id: 21,
+                category: "Place (here → there) + ago → before",
+                question: 'Paul said, "I moved here five years ago."',
+                options: [
+                    "Paul said (that) he had moved there five years before.",
+                    "Paul said (that) he moved here five years ago.",
+                    "Paul said (that) he had moved here five years ago.",
+                    "Paul said (that) he has moved there five years before."
+                ],
+                answer: 0,
+                explanation: "เปลี่ยนครบทั้ง Tense และคำบอกเวลา/สถานที่: moved → had moved, here → there และ ago → before"
+            },
+            {
+                id: 22,
+                category: "Demonstratives (this → that)",
+                question: '"I really like this dress," Ploy said.',
+                options: [
+                    "Ploy said she really liked that dress.",
+                    "Ploy said she really likes this dress.",
+                    "Ploy said she really liked this dress.",
+                    "Ploy said she had really liked these dress."
+                ],
+                answer: 0,
+                explanation: "คำชี้เฉพาะเอกพจน์ระยะใกล้ this เปลี่ยนเป็นระยะไกล that และ like → liked"
+            },
+            {
+                id: 23,
+                category: "Demonstratives (these → those) + me → her",
+                question: 'Nook said, "These shoes are too expensive for me."',
+                options: [
+                    "Nook said (that) those shoes were too expensive for her.",
+                    "Nook said (that) these shoes were too expensive for her.",
+                    "Nook said (that) those shoes were too expensive for me.",
+                    "Nook said (that) that shoes were too expensive for her."
+                ],
+                answer: 0,
+                explanation: "เปลี่ยน these → those, are → were และสรรพนามกรรม me → her ตามผู้พูด (Nook)"
+            },
+            {
+                id: 24,
+                category: "Verb (come → go) + here → there",
+                question: '"My uncle will come here next Sunday," Tim said.',
+                options: [
+                    "Tim said (that) his uncle would go there the following Sunday.",
+                    "Tim said (that) his uncle will come here next Sunday.",
+                    "Tim said (that) his uncle would come here the following Sunday.",
+                    "Tim said (that) my uncle would go there next Sunday."
+                ],
+                answer: 0,
+                explanation: "เปลี่ยนระยะใกล้เป็นไกล: come → go, here → there, will → would และ next Sunday → the following Sunday"
+            },
+            {
+                id: 25,
+                category: "Time (the day after tomorrow)",
+                question: 'Kate said, "We are leaving for Paris the day after tomorrow."',
+                options: [
+                    "Kate said (that) they were leaving for Paris in two days’ time.",
+                    "Kate said (that) they are leaving for Paris the day after tomorrow.",
+                    "Kate said (that) they were leaving for Paris the next day.",
+                    "Kate said (that) we were leaving for Paris in two days’ time."
+                ],
+                answer: 0,
+                explanation: "the day after tomorrow (มะรืนนี้) เปลี่ยนเป็น in two days' time (หรือ two days later) และ are leaving → were leaving"
+            },
+            {
+                id: 26,
+                category: "Time (the day before yesterday)",
+                question: '"I saw him the day before yesterday," Max told me.',
+                options: [
+                    "Max told me he had seen him two days before.",
+                    "Max told me he saw him the day before yesterday.",
+                    "Max told me he had seen him the day before.",
+                    "Max told me he has seen him two days ago."
+                ],
+                answer: 0,
+                explanation: "the day before yesterday (เมื่อวานซืน) เปลี่ยนเป็น two days before และ saw → had seen"
+            },
+            {
+                id: 27,
+                category: "General Truth (ความจริงทางวิทยาศาสตร์)",
+                question: 'The teacher said, "The Earth revolves around the Sun."',
+                options: [
+                    "The teacher said (that) the Earth revolves around the Sun.",
+                    "The teacher said (that) the Earth revolved around the Sun.",
+                    "The teacher said (that) the Earth had revolved around the Sun.",
+                    "The teacher said (that) the Earth is revolving around the Sun."
+                ],
+                answer: 0,
+                explanation: "ข้อเท็จจริงทางวิทยาศาสตร์หรือความจริงที่เป็นสากล (General Truth) ไม่ต้องเปลี่ยน Tense ยังคงใช้ Present Simple (revolves)"
+            },
+            {
+                id: 28,
+                category: "Permanent Fact (ข้อเท็จจริงถาวร)",
+                question: 'He said, "Bangkok is the capital city of Thailand."',
+                options: [
+                    "He said (that) Bangkok is the capital city of Thailand.",
+                    "He said (that) Bangkok was the capital city of Thailand.",
+                    "He said (that) Bangkok had been the capital city of Thailand.",
+                    "He said (that) Bangkok has been the capital city of Thailand."
+                ],
+                answer: 0,
+                explanation: "ข้อเท็จจริงที่ยังคงเป็นจริงอยู่ในปัจจุบัน ไม่ต้องผันกริยาเป็นอดีต ยังคงใช้ is ตามเดิม"
+            },
+            {
+                id: 29,
+                category: "Present Reporting Verb (says)",
+                question: 'John says, "I am very tired today."',
+                options: [
+                    "John says (that) he is very tired today.",
+                    "John says (that) he was very tired that day.",
+                    "John said (that) he is very tired today.",
+                    "John says (that) he had been very tired that day."
+                ],
+                answer: 0,
+                explanation: "เมื่อกริยานำ (Reporting Verb) เป็น Present (says) ห้ามเปลี่ยน Tense และห้ามเปลี่ยนคำบอกเวลา (เปลี่ยนเฉพาะสรรพนาม I → he)"
+            },
+            {
+                id: 30,
+                category: "Present Perfect Reporting Verb (has said)",
+                question: 'Mary has said, "I will help you with this project."',
+                options: [
+                    "Mary has said (that) she will help me with this project.",
+                    "Mary has said (that) she would help me with that project.",
+                    "Mary had said (that) she will help me with this project.",
+                    "Mary has said (that) she would help me with this project."
+                ],
+                answer: 0,
+                explanation: "เมื่อ Reporting Verb เป็น Present Perfect (has said) กริยาและคำชี้เฉพาะในประโยคคำพูดยังคงรูปเดิม (will help และ this project)"
+            },
+
+            // --- กลุ่มที่ 5: เจาะลึกการเปลี่ยน Pronouns ครบทุกตำแหน่ง (ข้อ 31 - 50) ---
+            {
+                id: 31,
+                category: "Pronouns: you (Subject) → she",
+                question: '"You look very happy today," Tom said to Jenny.',
+                options: [
+                    "Tom told Jenny (that) she looked very happy that day.",
+                    "Tom told Jenny (that) he looked very happy that day.",
+                    "Tom told Jenny (that) you looked very happy that day.",
+                    "Tom told Jenny (that) she looks very happy today."
+                ],
+                answer: 0,
+                explanation: "สรรพนาม you ในฐานะประธานอ้างถึงผู้ฟัง (Jenny) จึงเปลี่ยนเป็น she และเปลี่ยน look → looked, today → that day"
+            },
+            {
+                id: 32,
+                category: "Pronouns: you (Subject) → they",
+                question: '"You have passed the exam," the teacher told the students.',
+                options: [
+                    "The teacher told the students (that) they had passed the exam.",
+                    "The teacher told the students (that) he had passed the exam.",
+                    "The teacher told the students (that) we had passed the exam.",
+                    "The teacher told the students (that) you had passed the exam."
+                ],
+                answer: 0,
+                explanation: "ผู้ฟังคือ the students (พหูพจน์) ดังนั้นสรรพนามประธาน you จึงเปลี่ยนเป็น they และ have passed → had passed"
+            },
+            {
+                id: 33,
+                category: "Pronouns: you (Subject) → we",
+                question: 'The coach said to us, "You need to practice harder."',
+                options: [
+                    "The coach told us (that) we needed to practice harder.",
+                    "The coach told us (that) they needed to practice harder.",
+                    "The coach told us (that) you needed to practice harder.",
+                    "The coach told us (that) I needed to practice harder."
+                ],
+                answer: 0,
+                explanation: "ผู้ฟังคือ us (พวกเรา) ดังนั้นสรรพนามประธาน you จึงเปลี่ยนเป็น we และ need → needed"
+            },
+            {
+                id: 34,
+                category: "Pronouns: you (Object) → him",
+                question: '"I will meet you at the library," Ann said to Peter.',
+                options: [
+                    "Ann told Peter (that) she would meet him at the library.",
+                    "Ann told Peter (that) she would meet her at the library.",
+                    "Ann told Peter (that) she would meet you at the library.",
+                    "Ann told Peter (that) he would meet him at the library."
+                ],
+                answer: 0,
+                explanation: "ผู้พูด Ann (I → she) ส่วนผู้ฟัง Peter เป็นกรรม (you → him) และ will meet → would meet"
+            },
+            {
+                id: 35,
+                category: "Pronouns: you (Object) → her",
+                question: 'Bank said to Mint, "I saw you at the mall yesterday."',
+                options: [
+                    "Bank told Mint he had seen her at the mall the day before.",
+                    "Bank told Mint he had seen him at the mall the day before.",
+                    "Bank told Mint she had seen her at the mall the day before.",
+                    "Bank told Mint he had seen you at the mall the day before."
+                ],
+                answer: 0,
+                explanation: "Bank (I → he), Mint เป็นกรรม (you → her), saw → had seen และ yesterday → the day before"
+            },
+            {
+                id: 36,
+                category: "Pronouns: you (Object) → them",
+                question: '"I can help you with the bags," Jack said to the old ladies.',
+                options: [
+                    "Jack told the old ladies (that) he could help them with the bags.",
+                    "Jack told the old ladies (that) he could help us with the bags.",
+                    "Jack told the old ladies (that) he could help her with the bags.",
+                    "Jack told the old ladies (that) they could help him with the bags."
+                ],
+                answer: 0,
+                explanation: "ผู้ฟังคือ the old ladies (พหูพจน์) ดังนั้นกรรม you จึงเปลี่ยนเป็น them และ can → could"
+            },
+            {
+                id: 37,
+                category: "Pronouns: you (Object) → us",
+                question: 'Our teacher said to us, "I am proud of you."',
+                options: [
+                    "Our teacher told us (that) she was proud of us.",
+                    "Our teacher told us (that) she was proud of them.",
+                    "Our teacher told us (that) she was proud of you.",
+                    "Our teacher told us (that) we were proud of her."
+                ],
+                answer: 0,
+                explanation: "ผู้ฟังคือ us ดังนั้นกรรม you จึงคงรูปเป็น us และ am → was"
+            },
+            {
+                id: 38,
+                category: "Pronouns: me → him / you → me",
+                question: '"You didn’t tell me the truth," Sam said to me.',
+                options: [
+                    "Sam told me (that) I hadn’t told him the truth.",
+                    "Sam told me (that) he hadn’t told me the truth.",
+                    "Sam told me (that) I hadn’t told me the truth.",
+                    "Sam told me (that) you hadn’t told him the truth."
+                ],
+                answer: 0,
+                explanation: "สลับสรรพนามตามผู้พูด-ผู้ฟัง: you (ผู้ฟังคือ me) → I และ me (ผู้พูดคือ Sam) → him"
+            },
+            {
+                id: 39,
+                category: "Pronouns: me → her",
+                question: 'Suda said to me, "Please give me a call tonight." (as Statement: "You must call me...") -> Suda said, "Nobody called me last night."',
+                options: [
+                    "Suda said (that) nobody had called her the night before.",
+                    "Suda said (that) nobody had called me the night before.",
+                    "Suda said (that) nobody called her last night.",
+                    "Suda said (that) nobody had called him the night before."
+                ],
+                answer: 0,
+                explanation: "กรรม me อ้างถึงผู้พูด Suda (ผู้หญิง) จึงเปลี่ยนเป็น her และ called → had called, last night → the night before"
+            },
+            {
+                id: 40,
+                category: "Pronouns: us → them",
+                question: '"The noise is disturbing us," the neighbors said.',
+                options: [
+                    "The neighbors said (that) the noise was disturbing them.",
+                    "The neighbors said (that) the noise was disturbing us.",
+                    "The neighbors said (that) the noise is disturbing them.",
+                    "The neighbors said (that) the noise was disturbing their."
+                ],
+                answer: 0,
+                explanation: "สรรพนามกรรม us อ้างถึงผู้พูด (the neighbors) จึงเปลี่ยนเป็น them และ is disturbing → was disturbing"
+            },
+            {
+                id: 41,
+                category: "Possessive Adj: your → my",
+                question: '"I found your wallet under the desk," Leo said to me.',
+                options: [
+                    "Leo told me (that) he had found my wallet under the desk.",
+                    "Leo told me (that) he had found his wallet under the desk.",
+                    "Leo told me (that) he had found your wallet under the desk.",
+                    "Leo told me (that) I had found his wallet under the desk."
+                ],
+                answer: 0,
+                explanation: "your อ้างถึงผู้ฟัง (me) จึงเปลี่ยนเป็น my ส่วน I (ผู้พูด Leo) → he และ found → had found"
+            },
+            {
+                id: 42,
+                category: "Possessive Adj: your → his",
+                question: 'The receptionist said to Mr. Smith, "Your room is ready."',
+                options: [
+                    "The receptionist told Mr. Smith (that) his room was ready.",
+                    "The receptionist told Mr. Smith (that) her room was ready.",
+                    "The receptionist told Mr. Smith (that) my room was ready.",
+                    "The receptionist told Mr. Smith (that) your room was ready."
+                ],
+                answer: 0,
+                explanation: "your อ้างถึง Mr. Smith (ผู้ชาย) จึงเปลี่ยนเป็น his และ is → was"
+            },
+            {
+                id: 43,
+                category: "Possessive Adj: your → her",
+                question: '"I love your new hairstyle," May said to Pim.',
+                options: [
+                    "May told Pim she loved her new hairstyle.",
+                    "May told Pim she loved his new hairstyle.",
+                    "May told Pim she loved my new hairstyle.",
+                    "May told Pim she loved your new hairstyle."
+                ],
+                answer: 0,
+                explanation: "your อ้างถึงผู้ฟัง Pim (ผู้หญิง) จึงเปลี่ยนเป็น her และ love → loved"
+            },
+            {
+                id: 44,
+                category: "Possessive Adj: your → their",
+                question: 'The principal told the boys, "Your parents are waiting outside."',
+                options: [
+                    "The principal told the boys (that) their parents were waiting outside.",
+                    "The principal told the boys (that) our parents were waiting outside.",
+                    "The principal told the boys (that) his parents were waiting outside.",
+                    "The principal told the boys (that) your parents were waiting outside."
+                ],
+                answer: 0,
+                explanation: "your อ้างถึงผู้ฟัง the boys (พหูพจน์) จึงเปลี่ยนเป็น their และ are waiting → were waiting"
+            },
+            {
+                id: 45,
+                category: "Possessive Adj: our → their",
+                question: '"We have sold our old car," Mr. and Mrs. Lee said.',
+                options: [
+                    "Mr. and Mrs. Lee said (that) they had sold their old car.",
+                    "Mr. and Mrs. Lee said (that) they had sold our old car.",
+                    "Mr. and Mrs. Lee said (that) we had sold their old car.",
+                    "Mr. and Mrs. Lee said (that) they had sold them old car."
+                ],
+                answer: 0,
+                explanation: "เปลี่ยน we → they, our → their และ have sold → had sold"
+            },
+            {
+                id: 46,
+                category: "Possessive Pronoun: mine → hers",
+                question: 'Sarah said, "This blue umbrella is mine."',
+                options: [
+                    "Sarah said (that) that blue umbrella was hers.",
+                    "Sarah said (that) that blue umbrella was her.",
+                    "Sarah said (that) this blue umbrella was mine.",
+                    "Sarah said (that) that blue umbrella was his."
+                ],
+                answer: 0,
+                explanation: "สรรพนามแสดงความเป็นเจ้าของ (ไม่ต้องมีคำนามตามหลัง) mine เปลี่ยนเป็น hers, this → that และ is → was"
+            },
+            {
+                id: 47,
+                category: "Possessive Pronoun: yours → mine",
+                question: '"The red notebook on the table is yours," Ken told me.',
+                options: [
+                    "Ken told me (that) the red notebook on the table was mine.",
+                    "Ken told me (that) the red notebook on the table was my.",
+                    "Ken told me (that) the red notebook on the table was his.",
+                    "Ken told me (that) the red notebook on the table was yours."
+                ],
+                answer: 0,
+                explanation: "Possessive Pronoun yours (ผู้ฟังคือ me) เปลี่ยนเป็น mine (ไม่ใช่ my) และ is → was"
+            },
+            {
+                id: 48,
+                category: "Possessive Pronoun: ours → theirs",
+                question: 'The twins said, "The victory is finally ours."',
+                options: [
+                    "The twins said (that) the victory was finally theirs.",
+                    "The twins said (that) the victory was finally their.",
+                    "The twins said (that) the victory was finally ours.",
+                    "The twins said (that) the victory was finally them."
+                ],
+                answer: 0,
+                explanation: "Possessive Pronoun ours เปลี่ยนเป็น theirs (ต้องเติม s เพราะไม่มีคำนามตามหลัง) และ is → was"
+            },
+            {
+                id: 49,
+                category: "Reflexive Pronoun: myself → himself",
+                question: 'Dan said, "I hurt myself while playing football."',
+                options: [
+                    "Dan said (that) he had hurt himself while playing football.",
+                    "Dan said (that) he had hurt myself while playing football.",
+                    "Dan said (that) he had hurt herself while playing football.",
+                    "Dan said (that) he hurt himself while playing football."
+                ],
+                answer: 0,
+                explanation: "Reflexive Pronoun myself เปลี่ยนเป็น himself ตามประธาน he (Dan) และ hurt (V.2) → had hurt"
+            },
+            {
+                id: 50,
+                category: "Reflexive Pronoun: ourselves → themselves",
+                question: '"We decorated the classroom by ourselves," the students said.',
+                options: [
+                    "The students said (that) they had decorated the classroom by themselves.",
+                    "The students said (that) they had decorated the classroom by ourselves.",
+                    "The students said (that) they had decorated the classroom by themself.",
+                    "The students said (that) we had decorated the classroom by themselves."
+                ],
+                answer: 0,
+                explanation: "Reflexive Pronoun ourselves เปลี่ยนเป็น themselves ตามประธาน they (the students) และ decorated → had decorated"
+            }
+        ];
+
+        // ============================================================================
+        // 2. STATE & ANTI-CHEAT TELEMETRY
+        // ============================================================================
+        let studentInfo = { name: "", classRoom: "", number: "" };
+        let shuffledQuestions = [];
+        let userAnswers = new Array(50).fill(null);
+        let currentIndex = 0;
+        let attemptCount = 0;
+
+        let timerInterval = null;
+        let elapsedSeconds = 0;
+        let tabSwitchCount = 0;
+        let isQuizActive = false;
+
+        // ============================================================================
+        // 3. UTILITIES (SHUFFLE & HASHING)
+        // ============================================================================
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function generateVerificationHash(name, classRoom, number, score, switches, timestamp) {
+            const rawString = `${name.trim()}|${classRoom}|${number}|${score}|${switches}|${timestamp}|M5SECRET`;
+            let hash1 = 0x811c9dc5;
+            let hash2 = 0x1b873593;
+            for (let i = 0; i < rawString.length; i++) {
+                const char = rawString.charCodeAt(i);
+                hash1 ^= char;
+                hash1 = Math.imul(hash1, 0x01000193);
+                hash2 ^= (char << (i % 8));
+                hash2 = Math.imul(hash2, 0x85ebca6b);
+            }
+            const part1 = (hash1 >>> 0).toString(16).toUpperCase().padStart(8, '0');
+            const part2 = (hash2 >>> 0).toString(16).toUpperCase().slice(0, 4);
+            return `${part1.slice(0, 4)}-${part1.slice(4, 8)}-${part2}`;
+        }
+
+        function formatTime(totalSeconds) {
+            const mins = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+            const secs = (totalSeconds % 60).toString().padStart(2, '0');
+            return `${mins}:${secs}`;
+        }
+
+        // ============================================================================
+        // 4. ANTI-CHEAT LISTENERS
+        // ============================================================================
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('keydown', e => {
+            if ((e.ctrlKey || e.metaKey) && ['c', 'C', 'u', 'U'].includes(e.key)) {
+                e.preventDefault();
+            }
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && isQuizActive) {
+                tabSwitchCount++;
+                document.getElementById('switch-count-badge').textContent = tabSwitchCount;
+                document.getElementById('modal-switch-count').textContent = tabSwitchCount;
+                
+                const dot = document.getElementById('switch-dot');
+                const pill = document.getElementById('header-switch-pill');
+                dot.classList.replace('bg-emerald-500', 'bg-red-500');
+                pill.classList.replace('bg-zinc-100', 'bg-red-50');
+                pill.classList.replace('text-zinc-600', 'text-red-700');
+                pill.classList.replace('border-zinc-200', 'border-red-200');
+
+                document.getElementById('warning-modal').classList.remove('hidden');
+            }
+        });
+
+        function closeWarningModal() {
+            document.getElementById('warning-modal').classList.add('hidden');
+        }
+
+        function toggleKnowledgeBase() {
+            const panel = document.getElementById('knowledge-base-panel');
+            const chevron = document.getElementById('kb-chevron');
+            if (panel.classList.contains('hidden')) {
+                panel.classList.remove('hidden');
+                chevron.classList.add('rotate-180');
+            } else {
+                panel.classList.add('hidden');
+                chevron.classList.remove('rotate-180');
+            }
+        }
+
+        // ============================================================================
+        // 5. QUIZ FLOW & RENDERING
+        // ============================================================================
+        document.getElementById('student-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const nameVal = document.getElementById('student-name').value.trim();
+            const classVal = document.getElementById('student-class').value;
+            const numVal = document.getElementById('student-number').value.trim();
+            if (!nameVal || !classVal || !numVal) return;
+
+            studentInfo = { name: nameVal, classRoom: classVal, number: numVal };
+            startQuiz();
+        });
+
+        function startQuiz() {
+            attemptCount++;
+            currentIndex = 0;
+            userAnswers = new Array(50).fill(null);
+            tabSwitchCount = 0;
+            elapsedSeconds = 0;
+            isQuizActive = true;
+
+            const randomizedOrder = shuffleArray(questionBank);
+            shuffledQuestions = randomizedOrder.map(q => {
+                const optionsWithFlag = q.options.map((optText, idx) => ({
+                    text: optText,
+                    isCorrect: idx === q.answer
+                }));
+                const shuffledOpts = shuffleArray(optionsWithFlag);
+                return {
+                    ...q,
+                    shuffledOptions: shuffledOpts,
+                    correctIndex: shuffledOpts.findIndex(o => o.isCorrect)
+                };
+            });
+
+            // Reset Header Telemetry
+            document.getElementById('switch-count-badge').textContent = '0';
+            document.getElementById('timer-display').textContent = '00:00';
+            const dot = document.getElementById('switch-dot');
+            const pill = document.getElementById('header-switch-pill');
+            dot.className = 'w-1.5 h-1.5 rounded-full bg-zinc-500';
+            pill.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-zinc-100 border border-zinc-200 text-[11px] font-medium text-zinc-600';
+
+            document.getElementById('header-status').classList.remove('hidden');
+            document.getElementById('header-status').classList.add('flex');
+            document.getElementById('top-progress-track').classList.remove('hidden');
+            document.getElementById('display-student-mini').textContent = `${studentInfo.name} • ${studentInfo.classRoom}`;
+
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            document.getElementById('quiz-screen').classList.add('flex');
+
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                elapsedSeconds++;
+                document.getElementById('timer-display').textContent = formatTime(elapsedSeconds);
+            }, 1000);
+
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = shuffledQuestions[currentIndex];
+            const total = shuffledQuestions.length;
+
+            const progressPercent = ((currentIndex + 1) / total) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+            document.getElementById('current-q-num').textContent = (currentIndex + 1).toString().padStart(2, '0');
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-text').textContent = q.question;
+
+            const answeredCount = userAnswers.filter(a => a !== null).length;
+            document.getElementById('answered-count').textContent = answeredCount;
+
+            const labels = ['A', 'B', 'C', 'D'];
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.shuffledOptions.forEach((opt, idx) => {
+                const isSelected = userAnswers[currentIndex] === idx;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectOption(idx);
+                
+                btn.className = `option-card w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 ${
+                    isSelected 
+                    ? 'border-zinc-900 bg-zinc-900 text-white shadow-sm' 
+                    : 'border-zinc-200 bg-white hover:border-zinc-400 text-zinc-800'
+                }`;
+
+                btn.innerHTML = `
+                    <span class="shrink-0 w-6 h-6 rounded-md font-mono text-xs font-bold flex items-center justify-center mt-0.5 ${
+                        isSelected ? 'bg-white text-zinc-900' : 'bg-zinc-100 text-zinc-600'
+                    }">
+                        ${labels[idx]}
+                    </span>
+                    <span class="text-sm sm:text-[15px] font-medium leading-snug">${opt.text}</span>
+                `;
+                container.appendChild(btn);
+            });
+
+            document.getElementById('prev-btn').disabled = currentIndex === 0;
+            
+            const nextBtn = document.getElementById('next-btn');
+            const nextBtnText = document.getElementById('next-btn-text');
+            if (currentIndex === total - 1) {
+                nextBtnText.textContent = 'ส่งคำตอบ';
+                nextBtn.className = 'h-11 px-5 rounded-xl bg-zinc-900 hover:bg-zinc-800 active:bg-zinc-950 text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 ring-2 ring-zinc-900/20';
+            } else {
+                nextBtnText.textContent = 'ถัดไป';
+                nextBtn.className = 'h-11 px-5 rounded-xl bg-zinc-900 hover:bg-zinc-800 active:bg-zinc-950 text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5';
+            }
+        }
+
+        function selectOption(optionIdx) {
+            userAnswers[currentIndex] = optionIdx;
+            renderQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < shuffledQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                attemptSubmitQuiz();
+            }
+        }
+
+        // ============================================================================
+        // 6. OVERVIEW & DIALOGS
+        // ============================================================================
+        function toggleOverviewModal() {
+            const modal = document.getElementById('overview-modal');
+            if (modal.classList.contains('hidden')) {
+                renderOverviewGrid();
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        function renderOverviewGrid() {
+            const grid = document.getElementById('overview-grid');
+            grid.innerHTML = '';
+            shuffledQuestions.forEach((_, idx) => {
+                const isAnswered = userAnswers[idx] !== null;
+                const isCurrent = idx === currentIndex;
+                
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = idx + 1;
+                btn.onclick = () => {
+                    currentIndex = idx;
+                    toggleOverviewModal();
+                    renderQuestion();
+                };
+
+                let classes = 'h-10 rounded-lg font-mono text-xs font-bold transition flex items-center justify-center ';
+                if (isCurrent) classes += 'ring-2 ring-offset-1 ring-brand-600 ';
+                classes += isAnswered ? 'bg-zinc-900 text-white' : 'bg-zinc-100 text-zinc-600 border border-zinc-200';
+
+                btn.className = classes;
+                grid.appendChild(btn);
+            });
+        }
+
+        function showDialog({ title, message, confirmText, confirmColor, onConfirm }) {
+            document.getElementById('dialog-title').textContent = title;
+            document.getElementById('dialog-message').textContent = message;
+            
+            const confirmBtn = document.getElementById('dialog-confirm-btn');
+            confirmBtn.textContent = confirmText;
+            confirmBtn.className = `h-10 rounded-xl text-white text-xs sm:text-sm font-semibold transition ${confirmColor}`;
+            
+            confirmBtn.onclick = () => {
+                closeDialog();
+                if (onConfirm) onConfirm();
+            };
+
+            document.getElementById('dialog-modal').classList.remove('hidden');
+        }
+
+        function closeDialog() {
+            document.getElementById('dialog-modal').classList.add('hidden');
+        }
+
+        function attemptSubmitQuiz() {
+            document.getElementById('overview-modal').classList.add('hidden');
+            const unansweredCount = userAnswers.filter(a => a === null).length;
+
+            if (unansweredCount > 0) {
+                showDialog({
+                    title: 'ยังทำข้อสอบไม่ครบ',
+                    message: `เหลืออีก ${unansweredCount} ข้อที่ยังไม่ได้ตอบ ต้องการส่งคำตอบเลยหรือไม่?`,
+                    confirmText: 'ส่งคำตอบเลย',
+                    confirmColor: 'bg-zinc-800 hover:bg-zinc-700',
+                    onConfirm: finishQuiz
+                });
+            } else {
+                showDialog({
+                    title: 'ยืนยันการส่งข้อสอบ',
+                    message: 'ทำครบทั้ง 50 ข้อแล้ว ต้องการส่งคำตอบเพื่อออกใบคะแนนหรือไม่?',
+                    confirmText: 'ส่งคำตอบ',
+                    confirmColor: 'bg-zinc-900 hover:bg-zinc-800',
+                    onConfirm: finishQuiz
+                });
+            }
+        }
+
+        function confirmRetry() {
+            showDialog({
+                title: 'เริ่มทำแบบทดสอบใหม่?',
+                message: `ระบบจะสุ่มข้อสอบใหม่ทั้งหมด และบันทึกเป็น "ครั้งที่ ${attemptCount + 1}" บนใบคะแนน`,
+                confirmText: 'เริ่มสอบใหม่',
+                confirmColor: 'bg-zinc-900 hover:bg-zinc-800',
+                onConfirm: startQuiz
+            });
+        }
+
+        // ============================================================================
+        // 7. RESULT SLIP GENERATION
+        // ============================================================================
+        function finishQuiz() {
+            isQuizActive = false;
+            clearInterval(timerInterval);
+
+            let score = 0;
+            const resultsArray = shuffledQuestions.map((q, idx) => {
+                const isCorrect = userAnswers[idx] === q.correctIndex;
+                if (isCorrect) score++;
+                return isCorrect;
+            });
+
+            const now = new Date();
+            const thaiDate = now.toLocaleDateString('th-TH', { year: '2-digit', month: 'short', day: 'numeric' });
+            const thaiTime = now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            const fullTimestamp = `${thaiDate} • ${thaiTime}`;
+
+            const verifyHash = generateVerificationHash(
+                studentInfo.name, studentInfo.classRoom, studentInfo.number, score, tabSwitchCount, fullTimestamp
+            );
+
+            document.getElementById('res-name').textContent = studentInfo.name;
+            document.getElementById('res-class').textContent = `ห้อง ${studentInfo.classRoom}`;
+            document.getElementById('res-number').textContent = `เลขที่ ${studentInfo.number}`;
+            document.getElementById('res-score').textContent = score;
+            document.getElementById('res-duration').textContent = formatTime(elapsedSeconds);
+            document.getElementById('res-timestamp').textContent = fullTimestamp;
+            document.getElementById('res-hash').textContent = verifyHash;
+            document.getElementById('attempt-badge').textContent = `ครั้งที่ ${attemptCount}`;
+
+            const switchText = document.getElementById('res-switch-text');
+            if (tabSwitchCount === 0) {
+                switchText.textContent = '0 ครั้ง';
+                switchText.className = 'text-xs sm:text-sm font-bold text-zinc-900 mt-0.5';
+            } else {
+                switchText.textContent = `${tabSwitchCount} ครั้ง`;
+                switchText.className = 'text-xs sm:text-sm font-bold text-red-600 mt-0.5';
+            }
+
+            const wmString = `${studentInfo.name} (${studentInfo.classRoom} เลขที่ ${studentInfo.number})  `;
+            document.getElementById('watermark-text').innerHTML = `${wmString.repeat(3)}<br>${wmString.repeat(3)}<br>${wmString.repeat(3)}<br>${wmString.repeat(3)}`;
+            const percent = Math.round((score / 50) * 100);
+            document.getElementById('res-percentage').textContent = `${percent}%`;
+            const gradeBadge = document.getElementById('res-grade-badge');
+            if (score >= 45) {
+                gradeBadge.textContent = 'ดีเยี่ยม (ผ่านเกณฑ์ 70%)';
+                gradeBadge.className = 'mt-1.5 text-[10px] font-bold text-zinc-900 bg-zinc-200 px-2 py-0.5 rounded inline-block';
+            } else if (score >= 40) {
+                gradeBadge.textContent = 'ดีมาก (ผ่านเกณฑ์ 70%)';
+                gradeBadge.className = 'mt-1.5 text-[10px] font-bold text-zinc-800 bg-zinc-100 border border-zinc-300 px-2 py-0.5 rounded inline-block';
+            } else if (score >= 35) {
+                gradeBadge.textContent = 'ผ่านเกณฑ์ (≥70%)';
+                gradeBadge.className = 'mt-1.5 text-[10px] font-bold text-zinc-800 bg-zinc-100 border border-zinc-300 px-2 py-0.5 rounded inline-block';
+            } else {
+                gradeBadge.textContent = 'ไม่ผ่านเกณฑ์ (<70%)';
+                gradeBadge.className = 'mt-1.5 text-[10px] font-bold text-red-700 bg-red-50 border border-red-200 px-2 py-0.5 rounded inline-block';
+            }
+
+            const strip = document.getElementById('answer-strip');
+            strip.style.gridTemplateColumns = 'repeat(50, minmax(0, 1fr))';
+            strip.innerHTML = '';
+            resultsArray.forEach(isCorrect => {
+                const bar = document.createElement('div');
+                bar.className = isCorrect ? 'bg-emerald-500 h-full' : 'bg-red-400 h-full';
+                strip.appendChild(bar);
+            });
+
+            buildReviewList();
+            document.getElementById('review-section').classList.add('hidden');
+            document.getElementById('review-toggle-text').textContent = 'ดูเฉลยและคำอธิบาย (50 ข้อ)';
+
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('flex');
+            document.getElementById('header-status').classList.add('hidden');
+            document.getElementById('top-progress-track').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (score >= 35 && typeof confetti === 'function') {
+                confetti({ particleCount: 60, spread: 60, origin: { y: 0.65 } });
+            }
+        }
+
+        function toggleReviewSection() {
+            const sec = document.getElementById('review-section');
+            const btnText = document.getElementById('review-toggle-text');
+            if (sec.classList.contains('hidden')) {
+                sec.classList.remove('hidden');
+                btnText.textContent = 'ซ่อนเฉลยละเอียด';
+                sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                sec.classList.add('hidden');
+                btnText.textContent = 'ดูเฉลยและคำอธิบาย (50 ข้อ)';
+            }
+        }
+
+        function buildReviewList() {
+            const list = document.getElementById('review-list');
+            list.innerHTML = '';
+
+            shuffledQuestions.forEach((q, idx) => {
+                const userChoiceIdx = userAnswers[idx];
+                const isCorrect = userChoiceIdx === q.correctIndex;
+                const userChoiceText = userChoiceIdx !== null ? q.shuffledOptions[userChoiceIdx].text : 'ไม่ได้ตอบ';
+                const correctText = q.shuffledOptions[q.correctIndex].text;
+
+                const item = document.createElement('div');
+                item.className = `p-3.5 rounded-xl border ${isCorrect ? 'border-zinc-200 bg-zinc-50/50' : 'border-red-200 bg-red-50/40'}`;
+
+                item.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
+                            #${idx + 1} ${isCorrect ? 'ถูก' : 'ผิด'}
+                        </span>
+                        <span class="text-[11px] text-zinc-400 truncate">${q.category}</span>
+                    </div>
+                    <p class="font-semibold text-zinc-900 text-xs sm:text-sm mb-2 leading-relaxed">${q.question}</p>
+                    <div class="space-y-1 text-xs mb-2">
+                        <div class="${isCorrect ? 'text-emerald-700 font-medium' : 'text-red-600 font-medium'}">
+                            ตอบ: ${userChoiceText}
+                        </div>
+                        ${!isCorrect ? `<div class="text-emerald-700 font-medium">เฉลย: ${correctText}</div>` : ''}
+                    </div>
+                    <div class="bg-white p-2.5 rounded-lg border border-zinc-200/80 text-[11px] text-zinc-600 leading-relaxed">
+                        <strong class="text-zinc-800">หลักไวยากรณ์:</strong> ${q.explanation}
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+    </script>
+</body>
+</html>
